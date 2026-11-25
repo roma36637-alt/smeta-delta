@@ -1,0 +1,23 @@
+# Отчёты и артефакты
+*.html
+!.github/**/*.html
+report*.html
+*.json
+!version.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+build/
+dist/
+
+# Редакторы и ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
