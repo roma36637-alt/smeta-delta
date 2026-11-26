@@ -1,0 +1,66 @@
+name: Сообщение об ошибке
+description: Что-то работает не так, как ожидалось
+title: "[баг] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что нашли время написать.
+
+        Если возможно, приложите файлы смет (или их обезличенный фрагмент) —
+        по ним проблема воспроизводится быстрее всего.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Что произошло
+      description: Что ожидали и что получилось на самом деле.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Команда
+      render: shell
+      placeholder: python smeta.py old.csv new.csv --title "Объект №1"
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Вывод / трассировка
+      render: shell
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Версия
+      description: Вывод `python smeta.py --version`
+      placeholder: "1.1.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: ОС и версия Python
+      placeholder: "Windows 11, Python 3.12.4"
+    validations:
+      required: true
+  - type: dropdown
+    id: input-format
+    attributes:
+      label: Формат входных файлов
+      options:
+        - CSV
+        - XLSX
+        - Оба
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Дополнительно
+      description: Скриншот отчёта, особенности разделителей, пример строки — по желанию.
+    validations:
+      required: false
