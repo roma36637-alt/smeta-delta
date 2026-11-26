@@ -109,6 +109,14 @@ examples/           примеры old.csv / new.csv
 docs/demo.jpeg      скриншот отчёта
 ```
 
+## Другие инструменты
+
+- **[envspy](https://github.com/roma36637-alt/envspy)** — запускает команду и показывает, какие переменные окружения она реально прочитала (Python + Node).
+- **[spillcheck](https://github.com/roma36637-alt/spillcheck)** — чек о том, что изменила команда, включая файлы из `.gitignore`.
+- **[repo-rpg](https://github.com/roma36637-alt/repo-rpg)** — превращает профиль GitHub в RPG-карточку.
+
+Все проекты — без зависимостей, MIT, с тестами на Linux/macOS/Windows.
+
 ## Лицензия
 
 MIT — используйте свободно, в том числе в коммерческих проектах.
