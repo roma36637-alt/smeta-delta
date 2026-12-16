@@ -18,8 +18,22 @@ class ParseNumberTest(unittest.TestCase):
         self.assertEqual(smeta.parse_number("500", 2), Decimal("500"))
         self.assertEqual(smeta.parse_number(" 0.75 ", 2), Decimal("0.75"))
 
+    def test_accepts_grouped_thousands(self):
+        for space in (" ", "\u00a0", "\u202f"):
+            with self.subTest(space=space):
+                self.assertEqual(smeta.parse_number(f"1{space}000", 2), Decimal("1000"))
+                value = f"123{space}456{space}789,01"
+                self.assertEqual(smeta.parse_number(value, 2), Decimal("123456789.01"))
+
+    def test_rejects_invalid_grouping(self):
+        for bad in ["12 34", "1  000", "1 0000", "1000 000", "1 000 000 000",
+                    "1 000,0 1", "1 000,123", "-1 000", "1\t000"]:
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):
+                    smeta.parse_number(bad, 2)
+
     def test_rejects_garbage(self):
-        for bad in ["", "-5", "1 000", "abc", "1.234", "1,2,3", "12.5.5"]:
+        for bad in ["", "-5", "abc", "1.234", "1,2,3", "12.5.5"]:
             with self.subTest(bad=bad):
                 with self.assertRaises(ValueError):
                     smeta.parse_number(bad, 2)
@@ -45,6 +59,12 @@ class ReadEstimateTest(unittest.TestCase):
         data = "id;name;qty;price\npaint;Покраска;10;500\n"
         items = smeta.read_estimate(StringIO(data), "тест")
         self.assertEqual(items["paint"].total, Decimal("5000.00"))
+
+    def test_reads_grouped_quantity_and_price(self):
+        data = "id;name;qty;price\npaint;Покраска;1 000,125;2\u202f000.40\n"
+        item = smeta.read_estimate(StringIO(data), "тест")["paint"]
+        self.assertEqual(item.qty, Decimal("1000.125"))
+        self.assertEqual(item.price, Decimal("2000.40"))
 
     def test_detects_comma_delimiter(self):
         data = "id,name,qty,price\npaint,Покраска,2,300\n"

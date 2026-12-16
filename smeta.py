@@ -81,15 +81,17 @@ def format_qty(value: Decimal) -> str:
 
 
 def parse_number(text: str, places: int) -> Decimal:
-    """Строго разбирает неотрицательное число с запятой или точкой."""
+    """Разбирает неотрицательное число с необязательной группировкой тысяч."""
     value = text.strip().replace(",", ".")
-    pattern = rf"[0-9]{{1,9}}(?:\.[0-9]{{1,{places}}})?"
+    value = value.replace("\u00a0", " ").replace("\u202f", " ")
+    integer = r"(?:[0-9]{1,9}|[0-9]{1,3}(?: [0-9]{3}){1,2})"
+    pattern = rf"{integer}(?:\.[0-9]{{1,{places}}})?"
     if not re.fullmatch(pattern, value):
         raise ValueError(
-            f"{text!r}: нужно неотрицательное число без пробелов, "
+            f"{text!r}: нужно неотрицательное число (пробелы только между группами тысяч), "
             f"до {places} знаков после запятой"
         )
-    return Decimal(value)
+    return Decimal(value.replace(" ", ""))
 
 
 # --------------------------------------------------------------------------- #
